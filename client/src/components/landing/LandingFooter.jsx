@@ -14,37 +14,37 @@ const TECH_STACK = [
 export default function LandingFooter() {
   return (
     <>
-      <section className="border-t border-slate-100 bg-slate-50 py-14">
+      <section className="border-t border-white/15 bg-slate-950/55 py-14 text-white backdrop-blur-xs">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
           <div className="border-t-2 border-[#FC8019] pt-5">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[#FC8019]">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-orange-300">
               Student Portal
             </p>
-            <h3 className="mt-1 text-xl font-extrabold text-slate-900">Order &amp; Pool</h3>
+            <h3 className="mt-1 text-xl font-extrabold text-white">Order &amp; Pool</h3>
             <Link to="/login" className="mt-4 inline-block">
               <Button size="sm" rightIcon={ArrowRight}>
                 Student Login
               </Button>
             </Link>
           </div>
-          <div className="border-t-2 border-emerald-600 pt-5">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+          <div className="border-t-2 border-emerald-500 pt-5">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
               Campus Runner
             </p>
-            <h3 className="mt-1 text-xl font-extrabold text-slate-900">Deliver &amp; Earn</h3>
+            <h3 className="mt-1 text-xl font-extrabold text-white">Deliver &amp; Earn</h3>
             <Link to="/login" className="mt-4 inline-block">
               <Button size="sm" variant="emerald" rightIcon={ArrowRight}>
                 Runner Login
               </Button>
             </Link>
           </div>
-          <div className="border-t-2 border-slate-900 pt-5">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+          <div className="border-t-2 border-white/40 pt-5">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
               Admin Ops Console
             </p>
-            <h3 className="mt-1 text-xl font-extrabold text-slate-900">Operate &amp; Simulate</h3>
+            <h3 className="mt-1 text-xl font-extrabold text-white">Operate &amp; Simulate</h3>
             <Link to="/login" className="mt-4 inline-block">
-              <Button size="sm" variant="dark" leftIcon={LayoutDashboard}>
+              <Button size="sm" variant="darkOutline" leftIcon={LayoutDashboard}>
                 Admin Login
               </Button>
             </Link>

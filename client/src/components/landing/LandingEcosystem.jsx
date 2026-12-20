@@ -21,18 +21,22 @@ export default function LandingEcosystem() {
       : 40;
 
   return (
-    <section id="ecosystem" className="scroll-mt-24 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <section
+      id="ecosystem"
+      className="scroll-mt-24 border-b border-white/15 bg-slate-950/55 text-white backdrop-blur-xs"
+    >
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="max-w-2xl">
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#FC8019]">
+        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-orange-300">
           Inside Swiggy Campus Connect
         </p>
-        <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
           Six connected systems built for campus life
         </h2>
       </div>
 
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-12">
-        <div className="space-y-1 border-l-2 border-slate-200 pl-4 lg:col-span-5">
+        <div className="space-y-1 border-l-2 border-white/20 pl-4 lg:col-span-5">
           {PROJECT_PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             const isActive = pillar.id === activePillar.id;
@@ -43,20 +47,20 @@ export default function LandingEcosystem() {
                 onClick={() => setActivePillarId(pillar.id)}
                 className={`group flex w-full items-center gap-3.5 rounded-2xl px-4 py-3 text-left transition-all ${
                   isActive
-                    ? 'bg-orange-50 text-slate-900'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-white/15 text-white'
+                    : 'text-slate-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
-                    isActive ? 'bg-[#FC8019] text-white' : 'bg-slate-100 text-slate-600'
+                    isActive ? 'bg-[#FC8019] text-white' : 'bg-white/10 text-slate-200'
                   }`}
                 >
                   {pillar.step}
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-extrabold">{pillar.label}</p>
-                  <p className="truncate text-xs text-slate-500">{pillar.tagline}</p>
+                  <p className="truncate text-xs text-slate-300">{pillar.tagline}</p>
                 </div>
                 <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#FC8019]' : 'text-slate-400'}`} />
               </button>
@@ -149,6 +153,7 @@ export default function LandingEcosystem() {
             </p>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

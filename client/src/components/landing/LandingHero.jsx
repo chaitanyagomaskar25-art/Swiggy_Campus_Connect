@@ -15,76 +15,87 @@ export default function LandingHero() {
   };
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-br from-[#FC8019] via-[#F97316] to-[#EA580C] text-white">
+    <div className="relative overflow-hidden text-white">
       <div
-        className="pointer-events-none absolute -left-24 top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-amber-300/20 blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-slate-950/55 backdrop-blur-xs"
         aria-hidden="true"
       />
 
-      <header className="relative z-30 mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="group flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#FC8019] shadow-lg transition-transform duration-200 group-hover:scale-105">
-            <UtensilsCrossed className="h-5 w-5" />
-          </span>
-          <div className="leading-tight">
-            <span className="block text-lg font-extrabold tracking-tight text-white">
-              Swiggy
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-slate-200/80 bg-white shadow-xs">
+        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Link to="/" className="group flex items-center gap-2.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FC8019] to-[#EA580C] text-white shadow-md shadow-orange-500/25 transition-transform duration-200 group-hover:scale-105">
+              <UtensilsCrossed className="h-5 w-5" />
             </span>
-            <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-orange-100">
-              Campus Connect
-            </span>
+            <div className="leading-tight">
+              <span className="block text-lg font-extrabold tracking-tight text-[#0F172A]">
+                Swiggy
+              </span>
+              <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#FC8019]">
+                Campus Connect
+              </span>
+            </div>
+          </Link>
+
+          <nav className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-slate-100 p-1 text-xs font-bold text-slate-700 md:flex">
+            <a
+              href="#categories"
+              className="rounded-full px-4 py-2 transition-all hover:bg-white hover:text-[#FC8019] hover:shadow-xs"
+            >
+              Categories
+            </a>
+            <a
+              href="#restaurants"
+              className="rounded-full px-4 py-2 transition-all hover:bg-white hover:text-[#FC8019] hover:shadow-xs"
+            >
+              Campus Kitchens
+            </a>
+            <a
+              href="#ecosystem"
+              className="rounded-full px-4 py-2 transition-all hover:bg-white hover:text-[#FC8019] hover:shadow-xs"
+            >
+              How It Works
+            </a>
+            <Link
+              to="/login"
+              className="rounded-full px-4 py-2 transition-all hover:bg-white hover:text-[#FC8019] hover:shadow-xs"
+            >
+              Partner as Runner
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link to="/login" className="hidden sm:inline-block">
+              <button
+                type="button"
+                className="rounded-full px-4 py-2 text-xs font-bold text-slate-800 transition-colors hover:bg-slate-900/5 hover:text-[#FC8019]"
+              >
+                Sign In
+              </button>
+            </Link>
+            <Link to="/register" className="hidden sm:inline-block">
+              <button
+                type="button"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-slate-900/15 transition-all hover:-translate-y-0.5 hover:bg-[#FC8019] hover:shadow-orange-500/25"
+              >
+                Create Account
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((o) => !o)}
+              aria-label="Toggle menu"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0F172A] shadow-xs md:hidden"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
-        </Link>
-
-        <nav className="hidden items-center gap-7 text-sm font-bold text-white/95 md:flex">
-          <a href="#categories" className="transition-opacity hover:opacity-80">
-            Categories
-          </a>
-          <a href="#restaurants" className="transition-opacity hover:opacity-80">
-            Campus Kitchens
-          </a>
-          <a href="#ecosystem" className="transition-opacity hover:opacity-80">
-            How It Works
-          </a>
-          <Link to="/login" className="transition-opacity hover:opacity-80">
-            Partner as Runner
-          </Link>
-        </nav>
-
-        <div className="flex items-center gap-2.5">
-          <Link to="/login" className="hidden sm:inline-block">
-            <button
-              type="button"
-              className="rounded-xl border border-white/40 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/15"
-            >
-              Sign In
-            </button>
-          </Link>
-          <Link to="/register" className="hidden sm:inline-block">
-            <button
-              type="button"
-              className="rounded-xl bg-[#0F172A] px-5 py-2 text-sm font-bold text-white shadow-lg transition-transform hover:scale-[1.02] hover:bg-slate-800"
-            >
-              Create Student Account
-            </button>
-          </Link>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((o) => !o)}
-            aria-label="Toggle menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white md:hidden"
-          >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
         </div>
       </header>
 
       {mobileMenuOpen && (
-        <div className="relative z-30 mx-4 mb-4 rounded-2xl bg-white p-4 text-slate-900 shadow-2xl md:hidden">
+        <div className="fixed inset-x-4 top-20 z-40 rounded-2xl border border-slate-200 bg-white/95 p-4 text-slate-900 shadow-2xl backdrop-blur-md md:hidden">
           <div className="flex flex-col gap-1 text-sm font-bold">
             <a href="#categories" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-3 py-2 hover:bg-orange-50 hover:text-[#FC8019]">
               Categories
@@ -111,10 +122,10 @@ export default function LandingHero() {
         </div>
       )}
 
-      <section className="relative z-10 mx-auto max-w-5xl px-4 pb-12 pt-8 text-center sm:px-6 sm:pt-12 lg:pb-16">
-        <h1 className="animate-fade-in-up text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+      <section className="relative z-10 mx-auto max-w-5xl px-4 pb-12 pt-28 text-center sm:px-6 sm:pt-32 lg:pb-16">
+        <h1 className="animate-fade-in-up text-4xl font-extrabold leading-[1.1] tracking-tight text-white drop-shadow-md sm:text-5xl lg:text-6xl">
           Order campus food &amp; hostel pools.
-          <span className="block text-orange-100">Discover it the smarter way!</span>
+          <span className="block text-orange-300">Discover it the smarter way!</span>
         </h1>
 
         <form

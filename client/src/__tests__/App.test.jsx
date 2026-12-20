@@ -182,6 +182,6 @@ describe('Swiggy Campus Connect — Client Design System & Portal Tests', () => 
       auth: { user: null, runnerProfile: null, accessToken: null, initialized: true, loading: false },
     });
     expect(screen.getByText(/Order campus food/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/Create Student Account/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Create Account/i).length).toBeGreaterThan(0);
   });
 });
