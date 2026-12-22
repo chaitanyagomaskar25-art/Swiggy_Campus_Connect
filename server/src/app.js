@@ -18,18 +18,22 @@ const app = express();
 // Required for Secure cookies & rate limiting behind Render's HTTPS reverse proxy
 app.set('trust proxy', 1);
 
+const corsOptions = {
+  origin: (origin, callback) => {
+    const normalized = origin ? origin.replace(/\/+$/, '') : '';
+    if (!origin || env.clientUrls.includes(normalized)) {
+      return callback(null, true);
+    }
+    return callback(new ApiError(403, `CORS blocked origin: ${origin}`));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Idempotency-Key'],
+};
+
 app.use(helmet());
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || env.clientUrls.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(new ApiError(403, `CORS blocked origin: ${origin}`));
-    },
-    credentials: true,
-  })
-);
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(cookieParser());
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true }));

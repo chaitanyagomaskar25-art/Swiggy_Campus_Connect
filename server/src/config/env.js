@@ -10,11 +10,20 @@ if (nodeEnv === 'production') {
   }
 }
 
+const normalizeOrigin = (url) => url.trim().replace(/\/+$/, '');
+
 const rawClientUrls = process.env.CLIENT_URL || 'http://localhost:5173';
-const clientUrls = rawClientUrls
+const configuredClientUrls = rawClientUrls
   .split(',')
-  .map((url) => url.trim())
+  .map(normalizeOrigin)
   .filter(Boolean);
+
+const defaultAllowedOrigins = [
+  'http://localhost:5173',
+  'https://swiggy-campus-connect.vercel.app',
+];
+
+const clientUrls = Array.from(new Set([...configuredClientUrls, ...defaultAllowedOrigins]));
 
 const env = {
   port: Number(process.env.PORT) || 5000,
